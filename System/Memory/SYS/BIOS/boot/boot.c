@@ -39,6 +39,7 @@ int bootInit(void) {
 }
 
 uint32_t bootScanDisk(uint32_t disp) {
+
   if (bootEntries == NULL)
     return 0;
 

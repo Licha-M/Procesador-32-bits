@@ -106,7 +106,7 @@ int fs_gpt_list(uint32_t disp, FsPartInfo *parts, uint32_t max,
                 uint32_t *count) {
   uint8_t *buf = NULL;
   *count = 0;
-  if (FS_ALLOC(SECTOR, &buf) != 0 || buf == NULL)
+  if (FS_ALLOC_PAGES(1, &buf) != 0 || buf == NULL)
     return FS_ERR_NOMEM;
 
   int r = devRead(disp, 1, 1, buf); // cabecera primaria en LBA 1
@@ -188,7 +188,7 @@ int fs_gpt_list(uint32_t disp, FsPartInfo *parts, uint32_t max,
 #endif
   r = FS_OK;
 out:
-  FS_FREE(buf);
+  FS_FREE_PAGES(1, buf);
   return r;
 }
 

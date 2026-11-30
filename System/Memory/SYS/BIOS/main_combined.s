@@ -1710,8 +1710,8 @@ nvm_read_sectors:                       ; @nvm_read_sectors
 	H LDI R5, nvmDevs
 	SLT ADI R5, nvmDevs
 	INT LOD R5, R5, 0
-	LDI R8, 0
-	SUB R5, R8, R0
+	LDI R7, 0
+	SUB R5, R7, R0
 	H LDI R15, %hi(.LBB11_2)
 	SLT ADI R15, %lo(.LBB11_2)
 	BRH EQ, R15
@@ -1726,10 +1726,10 @@ nvm_read_sectors:                       ; @nvm_read_sectors
 	;APP
 	CYE SR8, R9
 	;NO_APP
-	LDI R7, 0
-	H LDI R7, 0
-	SLT ADI R7, -5
-	AND R9, R7, R9
+	LDI R8, 0
+	H LDI R8, 0
+	SLT ADI R8, -5
+	AND R9, R8, R9
 	;APP
 	CYR R9, SR8
 	;NO_APP
@@ -1745,7 +1745,7 @@ nvm_read_sectors:                       ; @nvm_read_sectors
 	LSH R6, R9, R10
 	INT LOD R1, R11, 4
 	ADD R11, R10, R10
-	CHAR STR R1, R8, 12
+	CHAR STR R1, R7, 12
 	INT STR R10, R4, 4
 	INT STR R10, R2, 8
 	INT STR R10, R3, 12
@@ -1753,12 +1753,6 @@ nvm_read_sectors:                       ; @nvm_read_sectors
 	LDI R2, 1
 	INT LOD R1, R3, 0
 	CHAR STR R3, R2, 12
-	CHAR LOD R1, R3, 12
-	SUB R3, R8, R0
-	H LDI R15, %hi(.LBB11_5)
-	SLT ADI R15, %lo(.LBB11_5)
-	BRH NE, R15
-.LBB11_4:                               ; =>This Inner Loop Header: Depth=1
 	;APP
 	CYE SR8, R3
 	;NO_APP
@@ -1767,15 +1761,14 @@ nvm_read_sectors:                       ; @nvm_read_sectors
 	;APP
 	CYR R3, SR8
 	;NO_APP
+	CHAR LOD R1, R3, 12
+	SUB R3, R7, R0
+	H LDI R15, %hi(.LBB11_5)
+	SLT ADI R15, %lo(.LBB11_5)
+	BRH NE, R15
+.LBB11_4:                               ; =>This Inner Loop Header: Depth=1
 	;APP
 	HLT
-	;NO_APP
-	;APP
-	CYE SR8, R3
-	;NO_APP
-	AND R3, R7, R3
-	;APP
-	CYR R3, SR8
 	;NO_APP
 	CHAR LOD R1, R3, 12
 	SUB R3, R2, R0
@@ -1783,6 +1776,13 @@ nvm_read_sectors:                       ; @nvm_read_sectors
 	SLT ADI R15, %lo(.LBB11_4)
 	BRH NE, R15
 .LBB11_5:
+	;APP
+	CYE SR8, R2
+	;NO_APP
+	AND R2, R8, R2
+	;APP
+	CYR R2, SR8
+	;NO_APP
 	ADI R6, 1
 	LDI R2, 127
 	AND R6, R2, R2
@@ -1836,8 +1836,8 @@ nvm_write_sectors:                      ; @nvm_write_sectors
 	H LDI R5, nvmDevs
 	SLT ADI R5, nvmDevs
 	INT LOD R5, R5, 0
-	LDI R8, 0
-	SUB R5, R8, R0
+	LDI R7, 0
+	SUB R5, R7, R0
 	H LDI R15, %hi(.LBB12_2)
 	SLT ADI R15, %lo(.LBB12_2)
 	BRH EQ, R15
@@ -1852,10 +1852,10 @@ nvm_write_sectors:                      ; @nvm_write_sectors
 	;APP
 	CYE SR8, R9
 	;NO_APP
-	LDI R7, 0
-	H LDI R7, 0
-	SLT ADI R7, -5
-	AND R9, R7, R9
+	LDI R8, 0
+	H LDI R8, 0
+	SLT ADI R8, -5
+	AND R9, R8, R9
 	;APP
 	CYR R9, SR8
 	;NO_APP
@@ -1871,7 +1871,7 @@ nvm_write_sectors:                      ; @nvm_write_sectors
 	LSH R6, R9, R10
 	INT LOD R1, R11, 4
 	ADD R11, R10, R10
-	CHAR STR R1, R8, 12
+	CHAR STR R1, R7, 12
 	INT STR R10, R4, 4
 	INT STR R10, R2, 8
 	INT STR R10, R3, 12
@@ -1884,12 +1884,6 @@ nvm_write_sectors:                      ; @nvm_write_sectors
 	LDI R2, 1
 	INT LOD R1, R3, 0
 	CHAR STR R3, R2, 12
-	CHAR LOD R1, R3, 12
-	SUB R3, R8, R0
-	H LDI R15, %hi(.LBB12_5)
-	SLT ADI R15, %lo(.LBB12_5)
-	BRH NE, R15
-.LBB12_4:                               ; =>This Inner Loop Header: Depth=1
 	;APP
 	CYE SR8, R3
 	;NO_APP
@@ -1898,15 +1892,14 @@ nvm_write_sectors:                      ; @nvm_write_sectors
 	;APP
 	CYR R3, SR8
 	;NO_APP
+	CHAR LOD R1, R3, 12
+	SUB R3, R7, R0
+	H LDI R15, %hi(.LBB12_5)
+	SLT ADI R15, %lo(.LBB12_5)
+	BRH NE, R15
+.LBB12_4:                               ; =>This Inner Loop Header: Depth=1
 	;APP
 	HLT
-	;NO_APP
-	;APP
-	CYE SR8, R3
-	;NO_APP
-	AND R3, R7, R3
-	;APP
-	CYR R3, SR8
 	;NO_APP
 	CHAR LOD R1, R3, 12
 	SUB R3, R2, R0
@@ -1914,6 +1907,13 @@ nvm_write_sectors:                      ; @nvm_write_sectors
 	SLT ADI R15, %lo(.LBB12_4)
 	BRH NE, R15
 .LBB12_5:
+	;APP
+	CYE SR8, R2
+	;NO_APP
+	AND R2, R8, R2
+	;APP
+	CYR R2, SR8
+	;NO_APP
 	ADI R6, 1
 	LDI R2, 127
 	AND R6, R2, R2
@@ -3295,33 +3295,35 @@ fs_gpt_list:                            ; @fs_gpt_list
 	INT STR R14, R12, -116
 	INT STR R14, R13, -120
 	SLT ADD R4, R0, R9
-	INT STR R14, R3, -92
-	INT STR R14, R2, -88
+	SLT ADD R3, R0, R10
+	INT STR R14, R2, -92
 	SLT ADD R1, R0, R12
 	ADD R14, R0, R8
 	SLT ADI R8, -96
-	LDI R10, 0
-	INT STR R8, R10, 0
-	INT STR R9, R10, 0
-	LDI R1, 4
-	LDI R13, 512
-	SLT ADD R13, R0, R2
-	SLT ADD R8, R0, R3
-	H LDI R15, %hi(allocatePool)
-	SLT ADI R15, %lo(allocatePool)
-	CAL R15
 	LDI R11, 0
-	H LDI R11, 0
-	SLT ADI R11, -2
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_93)
-	SLT ADI R15, %lo(.LBB20_93)
+	INT STR R8, R11, 0
+	INT STR R9, R11, 0
+	LDI R2, 4
+	LDI R3, 1
+	LDI R1, 0
+	H LDI R1, 0
+	SLT ADI R1, -1
+	SLT ADD R8, R0, R4
+	H LDI R15, %hi(allocatePages)
+	SLT ADI R15, %lo(allocatePages)
+	CAL R15
+	LDI R13, 0
+	H LDI R13, 0
+	SLT ADI R13, -2
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_94)
+	SLT ADI R15, %lo(.LBB20_94)
 	BRH NE, R15
 ; %bb.1:
 	INT LOD R8, R4, 0
-	SUB R4, R10, R0
-	H LDI R15, %hi(.LBB20_93)
-	SLT ADI R15, %lo(.LBB20_93)
+	SUB R4, R11, R0
+	H LDI R15, %hi(.LBB20_94)
+	SLT ADI R15, %lo(.LBB20_94)
 	BRH EQ, R15
 ; %bb.2:
 	LDI R2, 1
@@ -3330,73 +3332,73 @@ fs_gpt_list:                            ; @fs_gpt_list
 	H LDI R15, %hi(nvm_read_sectors)
 	SLT ADI R15, %lo(nvm_read_sectors)
 	CAL R15
-	SUB R1, R10, R0
+	SUB R1, R11, R0
 	H LDI R15, %hi(.LBB20_4)
 	SLT ADI R15, %lo(.LBB20_4)
 	BRH EQ, R15
 .LBB20_3:
-	LDI R11, 0
-	H LDI R11, 0
-	SLT ADI R11, -1
-	H LDI R15, %hi(.LBB20_92)
-	SLT ADI R15, %lo(.LBB20_92)
+	LDI R13, 0
+	H LDI R13, 0
+	SLT ADI R13, -1
+	H LDI R15, %hi(.LBB20_93)
+	SLT ADI R15, %lo(.LBB20_93)
 	JMP R15
 .LBB20_4:
 	INT LOD R8, R3, 0
 	CHAR LOD R3, R1, 0
 	LDI R2, 69
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.5:
 	CHAR LOD R3, R1, 1
 	LDI R2, 70
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.6:
 	CHAR LOD R3, R1, 2
 	LDI R2, 73
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.7:
 	CHAR LOD R3, R1, 3
 	LDI R2, 32
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.8:
 	CHAR LOD R3, R1, 4
 	LDI R2, 80
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.9:
 	CHAR LOD R3, R1, 5
 	LDI R2, 65
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.10:
 	CHAR LOD R3, R1, 6
 	LDI R2, 82
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.11:
 	CHAR LOD R3, R1, 7
 	LDI R2, 84
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.12:
 	CHAR LOD R3, R1, 13
@@ -3417,20 +3419,20 @@ fs_gpt_list:                            ; @fs_gpt_list
 	LSH R2, R6, R2
 	NOR R1, R2, R1
 	NOR R1, R1, R7
-	LDI R11, 0
-	H LDI R11, 0
-	SLT ADI R11, -3
+	LDI R13, 0
+	H LDI R13, 0
+	SLT ADI R13, -3
 	SLT ADD R7, R0, R1
 	ADI R1, -513
 	LDI R2, 0
 	H LDI R2, 0
 	SLT ADI R2, -421
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_92)
-	SLT ADI R15, %lo(.LBB20_92)
+	H LDI R15, %hi(.LBB20_93)
+	SLT ADI R15, %lo(.LBB20_93)
 	BRH C, R15
 ; %bb.13:
-	INT STR R14, R7, -84
+	INT STR R14, R7, -88
 	CHAR LOD R3, R1, 86
 	LSH R1, R5, R5
 	CHAR LOD R3, R1, 85
@@ -3448,28 +3450,28 @@ fs_gpt_list:                            ; @fs_gpt_list
 	NOR R1, R1, R2
 	LDI R1, 128
 	SUB R2, R1, R0
-	H LDI R15, %hi(.LBB20_92)
-	SLT ADI R15, %lo(.LBB20_92)
+	H LDI R15, %hi(.LBB20_93)
+	SLT ADI R15, %lo(.LBB20_93)
 	BRH C, R15
 ; %bb.14:
 	INT STR R14, R7, -20
-	INT STR R14, R6, -40
-	INT STR R14, R4, -48
-	INT STR R14, R5, -64
+	INT STR R14, R6, -24
+	INT STR R14, R4, -44
+	INT STR R14, R5, -52
 	CHAR LOD R3, R1, 73
 	INT STR R14, R1, -16
 	CHAR LOD R3, R1, 72
 	INT STR R14, R1, -12
 	CHAR LOD R3, R1, 89
-	INT STR R14, R1, -36
+	INT STR R14, R1, -40
 	CHAR LOD R3, R1, 88
-	INT STR R14, R1, -32
+	INT STR R14, R1, -36
 	CHAR LOD R3, R1, 81
-	INT STR R14, R1, -80
+	INT STR R14, R1, -84
 	CHAR LOD R3, R1, 80
-	INT STR R14, R1, -76
+	INT STR R14, R1, -80
 	CHAR LOD R3, R1, 90
-	INT STR R14, R1, -28
+	INT STR R14, R1, -32
 	CHAR LOD R3, R1, 74
 	INT STR R14, R1, -8
 	CHAR LOD R3, R1, 82
@@ -3485,34 +3487,36 @@ fs_gpt_list:                            ; @fs_gpt_list
 	SLT ADD R3, R0, R1
 	ADI R1, 91
 	CHAR LOD R1, R1, 0
-	INT STR R14, R1, -24
+	INT STR R14, R1, -28
+	LDI R13, 512
 	SLT ADD R13, R0, R1
-	INT STR R14, R2, -60
-	INT LOD R14, R2, -60
-	SLT ADD R3, R0, R11
+	INT STR R14, R2, -64
+	INT LOD R14, R2, -64
+	INT STR R14, R3, -76
 	H LDI R15, %hi(__udivsi3)
 	SLT ADI R15, %lo(__udivsi3)
 	CAL R15
 	SLT ADD R1, R0, R2
-	INT LOD R14, R1, -60
-	INT STR R14, R2, -56
+	INT LOD R14, R1, -64
+	INT STR R14, R2, -60
 	MUL R2, R1, R1
 	SUB R1, R13, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.15:
-	CHAR LOD R11, R1, 26
+	INT LOD R14, R4, -76
+	CHAR LOD R4, R1, 26
 	LDI R5, 16
 	LSH R1, R5, R1
-	CHAR LOD R11, R2, 25
+	CHAR LOD R4, R2, 25
 	LDI R3, 8
 	LSH R2, R3, R2
-	CHAR LOD R11, R3, 24
+	CHAR LOD R4, R3, 24
 	NOR R2, R3, R2
 	NOR R2, R2, R2
 	NOR R2, R1, R1
-	SLT ADD R11, R0, R2
+	SLT ADD R4, R0, R2
 	ADI R2, 27
 	CHAR LOD R2, R2, 0
 	LDI R3, 24
@@ -3522,15 +3526,16 @@ fs_gpt_list:                            ; @fs_gpt_list
 	NOR R1, R1, R1
 	LDI R2, 1
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.16:
 	LDI R1, 0
 	H LDI R1, 0
 	SLT ADI R1, -1
-	SLT ADD R11, R0, R2
+	SLT ADD R4, R0, R2
 	SLT ADD R5, R0, R3
+	SLT ADD R4, R0, R13
 	H LDI R15, %hi(crc32Update)
 	SLT ADI R15, %lo(crc32Update)
 	CAL R15
@@ -3541,28 +3546,28 @@ fs_gpt_list:                            ; @fs_gpt_list
 	H LDI R15, %hi(crc32Update)
 	SLT ADI R15, %lo(crc32Update)
 	CAL R15
-	INT LOD R14, R3, -84
+	INT LOD R14, R3, -88
 	ADI R3, -20
-	SLT ADD R11, R0, R2
+	SLT ADD R13, R0, R2
 	ADI R2, 20
 	H LDI R15, %hi(crc32Update)
 	SLT ADI R15, %lo(crc32Update)
 	CAL R15
-	CHAR LOD R11, R2, 18
+	CHAR LOD R13, R2, 18
 	LDI R3, 16
 	LSH R2, R3, R2
-	CHAR LOD R11, R3, 17
+	CHAR LOD R13, R3, 17
 	LDI R4, 8
 	LSH R3, R4, R3
-	CHAR LOD R11, R4, 16
+	CHAR LOD R13, R4, 16
 	NOR R3, R4, R3
 	NOR R3, R3, R3
 	NOR R3, R2, R2
-	SLT ADD R11, R0, R4
-	ADI R11, 19
-	CHAR LOD R11, R3, 0
-	LDI R5, 24
-	LSH R3, R5, R3
+	SLT ADD R13, R0, R7
+	ADI R13, 19
+	CHAR LOD R13, R3, 0
+	LDI R4, 24
+	LSH R3, R4, R3
 	NOR R2, R2, R2
 	NOR R2, R3, R2
 	NOR R2, R2, R2
@@ -3571,14 +3576,14 @@ fs_gpt_list:                            ; @fs_gpt_list
 	H LDI R2, 0
 	SLT ADI R2, -1
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_91)
-	SLT ADI R15, %lo(.LBB20_91)
+	H LDI R15, %hi(.LBB20_92)
+	SLT ADI R15, %lo(.LBB20_92)
 	BRH NE, R15
 ; %bb.17:
 	LDI R1, 8
-	INT LOD R14, R2, -80
+	INT LOD R14, R2, -84
 	LSH R2, R1, R1
-	INT LOD R14, R2, -76
+	INT LOD R14, R2, -80
 	NOR R1, R2, R1
 	LDI R2, 16
 	INT LOD R14, R3, -68
@@ -3591,13 +3596,13 @@ fs_gpt_list:                            ; @fs_gpt_list
 	LSH R3, R2, R2
 	NOR R1, R2, R1
 	NOR R1, R1, R2
-	INT LOD R14, R1, -60
-	INT STR R14, R2, -52
+	INT LOD R14, R1, -64
+	INT STR R14, R2, -56
 	MUL R2, R1, R1
-	INT STR R14, R1, -44
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_88)
-	SLT ADI R15, %lo(.LBB20_88)
+	INT STR R14, R1, -48
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_89)
+	SLT ADI R15, %lo(.LBB20_89)
 	BRH EQ, R15
 ; %bb.18:
 	LDI R1, 8
@@ -3616,76 +3621,81 @@ fs_gpt_list:                            ; @fs_gpt_list
 	LSH R3, R2, R2
 	NOR R1, R2, R1
 	NOR R1, R1, R2
-	INT LOD R14, R1, -64
+	INT LOD R14, R1, -52
 	INT LOD R14, R3, -20
 	ADD R3, R1, R1
-	INT LOD R14, R3, -48
+	INT LOD R14, R3, -44
 	ADD R1, R3, R1
-	INT LOD R14, R3, -40
+	INT LOD R14, R3, -24
 	ADD R1, R3, R1
-	INT STR R14, R1, -48
+	INT STR R14, R1, -52
 	LDI R1, 0
 	H LDI R1, 0
 	SLT ADI R1, -1
-	INT STR R14, R1, -76
-	INT STR R14, R10, -84
-	LDI R11, 1
-	H LDI R15, %hi(.LBB20_20)
-	SLT ADI R15, %lo(.LBB20_20)
+	INT STR R14, R1, -84
+	INT STR R14, R11, -68
+	LDI R13, 1
+	H LDI R15, %hi(.LBB20_21)
+	SLT ADI R15, %lo(.LBB20_21)
 	JMP R15
-.LBB20_19:                              ;   in Loop: Header=BB20_20 Depth=1
-	INT STR R14, R5, -84
-	INT LOD R14, R1, -44
-	INT LOD R14, R2, -64
+.LBB20_19:                              ;   in Loop: Header=BB20_21 Depth=1
+	INT LOD R14, R4, -68
+.LBB20_20:                              ;   in Loop: Header=BB20_21 Depth=1
+	INT STR R14, R4, -68
+	INT LOD R14, R1, -48
+	INT LOD R14, R2, -72
 	SUB R1, R2, R1
-	INT LOD R14, R2, -40
+	INT LOD R14, R2, -44
 	ADI R2, 1
-	INT STR R14, R1, -44
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_89)
-	SLT ADI R15, %lo(.LBB20_89)
+	INT STR R14, R1, -48
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_90)
+	SLT ADI R15, %lo(.LBB20_90)
 	BRH EQ, R15
-.LBB20_20:                              ; =>This Loop Header: Depth=1
-                                        ;     Child Loop BB20_25 Depth 2
-                                        ;     Child Loop BB20_43 Depth 2
-                                        ;       Child Loop BB20_81 Depth 3
+.LBB20_21:                              ; =>This Loop Header: Depth=1
+                                        ;     Child Loop BB20_26 Depth 2
+                                        ;     Child Loop BB20_44 Depth 2
+                                        ;       Child Loop BB20_82 Depth 3
 	SLT ADD R12, R0, R1
-	INT STR R14, R2, -40
-	SLT ADD R11, R0, R3
+	INT STR R14, R2, -44
+	SLT ADD R13, R0, R3
+	SLT ADD R7, R0, R4
 	H LDI R15, %hi(nvm_read_sectors)
 	SLT ADI R15, %lo(nvm_read_sectors)
 	CAL R15
-	SUB R1, R10, R0
+	SUB R1, R11, R0
 	H LDI R15, %hi(.LBB20_3)
 	SLT ADI R15, %lo(.LBB20_3)
 	BRH NE, R15
-; %bb.21:                               ;   in Loop: Header=BB20_20 Depth=1
-	INT LOD R14, R1, -44
-	INT STR R14, R1, -64
-	INT LOD R14, R3, -76
-	SUB R1, R13, R0
-	H LDI R15, %hi(.LBB20_23)
-	SLT ADI R15, %lo(.LBB20_23)
+; %bb.22:                               ;   in Loop: Header=BB20_21 Depth=1
+	INT LOD R14, R2, -48
+	INT STR R14, R2, -72
+	LDI R1, 512
+	LDI R4, 31
+	INT LOD R14, R3, -84
+	SUB R2, R1, R0
+	H LDI R15, %hi(.LBB20_24)
+	SLT ADI R15, %lo(.LBB20_24)
 	BRH C, R15
-; %bb.22:                               ;   in Loop: Header=BB20_20 Depth=1
-	INT STR R14, R13, -64
-.LBB20_23:                              ;   in Loop: Header=BB20_20 Depth=1
-	INT LOD R8, R4, 0
-	SLT ADD R10, R0, R2
-	INT STR R14, R4, -68
-	H LDI R15, %hi(.LBB20_25)
-	SLT ADI R15, %lo(.LBB20_25)
+; %bb.23:                               ;   in Loop: Header=BB20_21 Depth=1
+	INT STR R14, R1, -72
+.LBB20_24:                              ;   in Loop: Header=BB20_21 Depth=1
+	INT LOD R8, R7, 0
+	SLT ADD R11, R0, R2
+	INT STR R14, R7, -76
+	H LDI R15, %hi(.LBB20_26)
+	SLT ADI R15, %lo(.LBB20_26)
 	JMP R15
-.LBB20_24:                              ;   in Loop: Header=BB20_25 Depth=2
+.LBB20_25:                              ;   in Loop: Header=BB20_26 Depth=2
 	LDI R4, 0
 	H LDI R4, 7607
 	SLT ADI R4, 4196
-	INT LOD R14, R5, -80
+	INT LOD R14, R5, -88
 	AND R5, R4, R4
 	LDI R5, 0
 	H LDI R5, 15214
 	SLT ADI R5, 8392
-	INT LOD R14, R6, -72
+	INT LOD R14, R6, -80
 	AND R6, R5, R6
 	XOR R6, R4, R4
 	LDI R6, 4
@@ -3694,7 +3704,7 @@ fs_gpt_list:                            ; @fs_gpt_list
 	LDI R6, 0
 	H LDI R6, 30428
 	SLT ADI R6, 16784
-	INT LOD R14, R4, -76
+	INT LOD R14, R4, -84
 	AND R4, R6, R4
 	LDI R5, 0
 	H LDI R5, 60857
@@ -3705,269 +3715,269 @@ fs_gpt_list:                            ; @fs_gpt_list
 	LDI R3, 2
 	RSH R1, R3, R1
 	AND R7, R5, R3
-	AND R11, R6, R4
+	AND R13, R6, R4
 	XOR R3, R4, R3
 	XOR R3, R1, R3
 	ADI R2, 1
-	LDI R11, 1
-	INT LOD R14, R4, -68
-	INT LOD R14, R5, -84
-	INT LOD R14, R1, -64
+	LDI R13, 1
+	INT LOD R14, R7, -76
+	LDI R4, 31
+	INT LOD R14, R1, -72
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_40)
-	SLT ADI R15, %lo(.LBB20_40)
+	H LDI R15, %hi(.LBB20_41)
+	SLT ADI R15, %lo(.LBB20_41)
 	BRH EQ, R15
-.LBB20_25:                              ;   Parent Loop BB20_20 Depth=1
+.LBB20_26:                              ;   Parent Loop BB20_21 Depth=1
                                         ; =>  This Inner Loop Header: Depth=2
-	ADD R4, R2, R1
+	ADD R7, R2, R1
 	CHAR LOD R1, R1, 0
 	XOR R3, R1, R3
 	LDI R1, 30
 	LSH R3, R1, R7
-	LDI R4, 31
-	SUB R4, R10, R0
-	H LDI R15, %hi(.LBB20_27)
-	SLT ADI R15, %lo(.LBB20_27)
+	SUB R4, R11, R0
+	H LDI R15, %hi(.LBB20_28)
+	SLT ADI R15, %lo(.LBB20_28)
 	BRH EQ, R15
-; %bb.26:                               ;   in Loop: Header=BB20_25 Depth=2
+; %bb.27:                               ;   in Loop: Header=BB20_26 Depth=2
 	RSH R7, R4, R1
-	LSH R1, R11, R4
+	LSH R1, R13, R4
 	SUB R1, R4, R7
 	LDI R4, 31
-.LBB20_27:                              ;   in Loop: Header=BB20_25 Depth=2
+.LBB20_28:                              ;   in Loop: Header=BB20_26 Depth=2
 	LDI R1, 29
 	LSH R3, R1, R1
-	SUB R4, R10, R0
-	H LDI R15, %hi(.LBB20_29)
-	SLT ADI R15, %lo(.LBB20_29)
-	BRH EQ, R15
-; %bb.28:                               ;   in Loop: Header=BB20_25 Depth=2
-	RSH R1, R4, R1
-	LSH R1, R11, R4
-	SUB R1, R4, R1
-	INT STR R14, R1, -80
-	LDI R4, 31
+	SUB R4, R11, R0
 	H LDI R15, %hi(.LBB20_30)
 	SLT ADI R15, %lo(.LBB20_30)
+	BRH EQ, R15
+; %bb.29:                               ;   in Loop: Header=BB20_26 Depth=2
+	RSH R1, R4, R1
+	LSH R1, R13, R4
+	SUB R1, R4, R1
+	INT STR R14, R1, -88
+	LDI R4, 31
+	H LDI R15, %hi(.LBB20_31)
+	SLT ADI R15, %lo(.LBB20_31)
 	JMP R15
-.LBB20_29:                              ;   in Loop: Header=BB20_25 Depth=2
-	INT STR R14, R1, -80
-.LBB20_30:                              ;   in Loop: Header=BB20_25 Depth=2
+.LBB20_30:                              ;   in Loop: Header=BB20_26 Depth=2
+	INT STR R14, R1, -88
+.LBB20_31:                              ;   in Loop: Header=BB20_26 Depth=2
 	LDI R1, 27
 	LSH R3, R1, R1
-	SUB R4, R10, R0
-	H LDI R15, %hi(.LBB20_32)
-	SLT ADI R15, %lo(.LBB20_32)
+	SUB R4, R11, R0
+	H LDI R15, %hi(.LBB20_33)
+	SLT ADI R15, %lo(.LBB20_33)
 	BRH EQ, R15
-; %bb.31:                               ;   in Loop: Header=BB20_25 Depth=2
+; %bb.32:                               ;   in Loop: Header=BB20_26 Depth=2
 	RSH R1, R4, R1
-	LSH R1, R11, R5
+	LSH R1, R13, R5
 	SUB R1, R5, R1
-.LBB20_32:                              ;   in Loop: Header=BB20_25 Depth=2
-	INT STR R14, R1, -76
+.LBB20_33:                              ;   in Loop: Header=BB20_26 Depth=2
+	INT STR R14, R1, -84
 	LDI R1, 28
 	LSH R3, R1, R1
-	SUB R4, R10, R0
-	H LDI R15, %hi(.LBB20_34)
-	SLT ADI R15, %lo(.LBB20_34)
+	SUB R4, R11, R0
+	H LDI R15, %hi(.LBB20_35)
+	SLT ADI R15, %lo(.LBB20_35)
 	BRH EQ, R15
-; %bb.33:                               ;   in Loop: Header=BB20_25 Depth=2
+; %bb.34:                               ;   in Loop: Header=BB20_26 Depth=2
 	RSH R1, R4, R1
-	LSH R1, R11, R6
+	LSH R1, R13, R6
 	SUB R1, R6, R1
-.LBB20_34:                              ;   in Loop: Header=BB20_25 Depth=2
-	INT STR R14, R1, -72
+.LBB20_35:                              ;   in Loop: Header=BB20_26 Depth=2
+	INT STR R14, R1, -80
 	SLT ADD R4, R0, R5
-	AND R3, R11, R1
-	SUB R10, R1, R1
+	AND R3, R13, R1
+	SUB R11, R1, R1
 	LDI R6, 0
 	H LDI R6, 60857
 	SLT ADI R6, -31968
 	AND R1, R6, R1
-	SLT ADD R11, R0, R4
-	RSH R3, R4, R11
-	XOR R1, R11, R11
+	SLT ADD R13, R0, R4
+	RSH R3, R4, R13
+	XOR R1, R13, R13
 	AND R7, R6, R1
-	RSH R11, R4, R7
+	RSH R13, R4, R7
 	XOR R7, R1, R1
 	LDI R6, 26
 	LSH R1, R6, R7
-	SUB R5, R10, R0
-	H LDI R15, %hi(.LBB20_35)
-	SLT ADI R15, %lo(.LBB20_35)
-	BRH EQ, R15
-; %bb.37:                               ;   in Loop: Header=BB20_25 Depth=2
-	RSH R7, R5, R7
-	LSH R7, R4, R4
-	SUB R7, R4, R7
-	LSH R11, R6, R11
-	SUB R5, R10, R0
-	H LDI R15, %hi(.LBB20_38)
-	SLT ADI R15, %lo(.LBB20_38)
-	BRH NE, R15
-.LBB20_36:                              ;   in Loop: Header=BB20_25 Depth=2
-	LSH R3, R6, R3
-	SUB R5, R10, R0
-	H LDI R15, %hi(.LBB20_24)
-	SLT ADI R15, %lo(.LBB20_24)
-	BRH EQ, R15
-	H LDI R15, %hi(.LBB20_39)
-	SLT ADI R15, %lo(.LBB20_39)
-	JMP R15
-.LBB20_35:                              ;   in Loop: Header=BB20_25 Depth=2
-	LSH R11, R6, R11
-	SUB R5, R10, R0
+	SUB R5, R11, R0
 	H LDI R15, %hi(.LBB20_36)
 	SLT ADI R15, %lo(.LBB20_36)
 	BRH EQ, R15
-.LBB20_38:                              ;   in Loop: Header=BB20_25 Depth=2
+; %bb.38:                               ;   in Loop: Header=BB20_26 Depth=2
+	RSH R7, R5, R7
+	LSH R7, R4, R4
+	SUB R7, R4, R7
+	LSH R13, R6, R13
+	SUB R5, R11, R0
+	H LDI R15, %hi(.LBB20_39)
+	SLT ADI R15, %lo(.LBB20_39)
+	BRH NE, R15
+.LBB20_37:                              ;   in Loop: Header=BB20_26 Depth=2
+	LSH R3, R6, R3
+	SUB R5, R11, R0
+	H LDI R15, %hi(.LBB20_25)
+	SLT ADI R15, %lo(.LBB20_25)
+	BRH EQ, R15
+	H LDI R15, %hi(.LBB20_40)
+	SLT ADI R15, %lo(.LBB20_40)
+	JMP R15
+.LBB20_36:                              ;   in Loop: Header=BB20_26 Depth=2
+	LSH R13, R6, R13
+	SUB R5, R11, R0
+	H LDI R15, %hi(.LBB20_37)
+	SLT ADI R15, %lo(.LBB20_37)
+	BRH EQ, R15
+.LBB20_39:                              ;   in Loop: Header=BB20_26 Depth=2
 	LDI R4, 31
-	RSH R11, R4, R4
-	LDI R11, 1
-	LSH R4, R11, R11
-	SUB R4, R11, R11
+	RSH R13, R4, R4
+	LDI R13, 1
+	LSH R4, R13, R13
+	SUB R4, R13, R13
 	LDI R5, 31
 	LSH R3, R6, R3
-	SUB R5, R10, R0
-	H LDI R15, %hi(.LBB20_24)
-	SLT ADI R15, %lo(.LBB20_24)
+	SUB R5, R11, R0
+	H LDI R15, %hi(.LBB20_25)
+	SLT ADI R15, %lo(.LBB20_25)
 	BRH EQ, R15
-.LBB20_39:                              ;   in Loop: Header=BB20_25 Depth=2
+.LBB20_40:                              ;   in Loop: Header=BB20_26 Depth=2
 	RSH R3, R5, R3
 	LDI R4, 1
 	LSH R3, R4, R4
 	SUB R3, R4, R3
-	H LDI R15, %hi(.LBB20_24)
-	SLT ADI R15, %lo(.LBB20_24)
+	H LDI R15, %hi(.LBB20_25)
+	SLT ADI R15, %lo(.LBB20_25)
 	JMP R15
-.LBB20_40:                              ;   in Loop: Header=BB20_20 Depth=1
-	INT LOD R14, R1, -60
-	INT STR R14, R3, -76
-	SUB R13, R1, R0
+.LBB20_41:                              ;   in Loop: Header=BB20_21 Depth=1
+	INT LOD R14, R1, -64
+	LDI R2, 512
+	INT STR R14, R3, -84
+	SUB R2, R1, R0
 	H LDI R15, %hi(.LBB20_19)
 	SLT ADI R15, %lo(.LBB20_19)
 	BRH C, R15
-; %bb.41:                               ;   in Loop: Header=BB20_20 Depth=1
-	INT LOD R14, R7, -92
-	INT LOD R14, R1, -52
-	SUB R5, R1, R0
-	H LDI R15, %hi(.LBB20_19)
-	SLT ADI R15, %lo(.LBB20_19)
+; %bb.42:                               ;   in Loop: Header=BB20_21 Depth=1
+	INT LOD R14, R1, -56
+	INT LOD R14, R4, -68
+	SUB R4, R1, R0
+	H LDI R15, %hi(.LBB20_20)
+	SLT ADI R15, %lo(.LBB20_20)
 	BRH NC, R15
-; %bb.42:                               ; %.preheader
-                                        ;   in Loop: Header=BB20_20 Depth=1
-	SLT ADD R4, R0, R2
+; %bb.43:                               ; %.preheader
+                                        ;   in Loop: Header=BB20_21 Depth=1
+	SLT ADD R7, R0, R2
 	ADI R2, 57
-	SLT ADD R10, R0, R3
-.LBB20_43:                              ;   Parent Loop BB20_20 Depth=1
+	SLT ADD R11, R0, R3
+.LBB20_44:                              ;   Parent Loop BB20_21 Depth=1
                                         ; =>  This Loop Header: Depth=2
-                                        ;       Child Loop BB20_81 Depth 3
-	INT STR R14, R5, -84
-	INT LOD R14, R1, -60
+                                        ;       Child Loop BB20_82 Depth 3
+	INT STR R14, R4, -68
+	INT LOD R14, R1, -64
 	MUL R3, R1, R1
-	ADD R4, R1, R5
+	ADD R7, R1, R5
 	CHAR LOD R5, R1, 0
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.44:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.45:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 1
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.45:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.46:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 2
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.46:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.47:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 3
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.47:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.48:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 4
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.48:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.49:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 5
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.49:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.50:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 6
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.50:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.51:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 7
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.51:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.52:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 8
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.52:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.53:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 9
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.53:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.54:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 10
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.54:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.55:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 11
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.55:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.56:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 12
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.56:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.57:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 13
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.57:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.58:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 14
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_59)
-	SLT ADI R15, %lo(.LBB20_59)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_60)
+	SLT ADI R15, %lo(.LBB20_60)
 	BRH NE, R15
-; %bb.58:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.59:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 15
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_86)
-	SLT ADI R15, %lo(.LBB20_86)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_87)
+	SLT ADI R15, %lo(.LBB20_87)
 	BRH EQ, R15
-.LBB20_59:                              ;   in Loop: Header=BB20_43 Depth=2
+.LBB20_60:                              ;   in Loop: Header=BB20_44 Depth=2
 	INT LOD R9, R1, 0
-	SUB R1, R7, R0
-	H LDI R15, %hi(.LBB20_86)
-	SLT ADI R15, %lo(.LBB20_86)
+	SUB R1, R10, R0
+	H LDI R15, %hi(.LBB20_87)
+	SLT ADI R15, %lo(.LBB20_87)
 	BRH NC, R15
-; %bb.60:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.61:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R4, 36
 	CHAR LOD R5, R6, 37
 	NOR R6, R4, R4
@@ -3976,14 +3986,13 @@ fs_gpt_list:                            ; @fs_gpt_list
 	NOR R4, R6, R4
 	NOR R4, R4, R4
 	CHAR LOD R5, R6, 39
-	NOR R4, R6, R6
-	INT LOD R14, R4, -68
-	NOR R6, R6, R6
-	SUB R6, R10, R0
-	H LDI R15, %hi(.LBB20_86)
-	SLT ADI R15, %lo(.LBB20_86)
+	NOR R4, R6, R4
+	NOR R4, R4, R4
+	SUB R4, R11, R0
+	H LDI R15, %hi(.LBB20_87)
+	SLT ADI R15, %lo(.LBB20_87)
 	BRH NE, R15
-; %bb.61:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.62:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R4, 44
 	CHAR LOD R5, R6, 45
 	NOR R6, R4, R4
@@ -3992,15 +4001,14 @@ fs_gpt_list:                            ; @fs_gpt_list
 	NOR R4, R6, R4
 	NOR R4, R4, R4
 	CHAR LOD R5, R6, 47
-	NOR R4, R6, R6
-	INT LOD R14, R4, -68
-	NOR R6, R6, R6
-	SUB R6, R10, R0
-	H LDI R15, %hi(.LBB20_86)
-	SLT ADI R15, %lo(.LBB20_86)
+	NOR R4, R6, R4
+	NOR R4, R4, R4
+	SUB R4, R11, R0
+	H LDI R15, %hi(.LBB20_87)
+	SLT ADI R15, %lo(.LBB20_87)
 	BRH NE, R15
-; %bb.62:                               ;   in Loop: Header=BB20_43 Depth=2
-	INT STR R14, R2, -80
+; %bb.63:                               ;   in Loop: Header=BB20_44 Depth=2
+	INT STR R14, R2, -88
 	CHAR LOD R5, R4, 33
 	LDI R6, 8
 	LSH R4, R6, R4
@@ -4015,12 +4023,12 @@ fs_gpt_list:                            ; @fs_gpt_list
 	SLT ADD R5, R0, R6
 	ADI R6, 35
 	CHAR LOD R6, R6, 0
-	LDI R11, 24
-	LSH R6, R11, R6
+	LDI R13, 24
+	LSH R6, R13, R6
 	NOR R4, R6, R6
 	LDI R4, 48
 	MUL R1, R4, R1
-	INT LOD R14, R4, -88
+	INT LOD R14, R4, -92
 	ADD R4, R1, R2
 	NOR R6, R6, R1
 	INT STR R2, R1, 0
@@ -4029,8 +4037,8 @@ fs_gpt_list:                            ; @fs_gpt_list
 	CHAR LOD R5, R7, 41
 	LDI R4, 8
 	LSH R7, R4, R7
-	CHAR LOD R5, R11, 40
-	NOR R7, R11, R7
+	CHAR LOD R5, R13, 40
+	NOR R7, R13, R7
 	NOR R7, R7, R7
 	NOR R7, R6, R6
 	SLT ADD R5, R0, R7
@@ -4048,133 +4056,133 @@ fs_gpt_list:                            ; @fs_gpt_list
 	CHAR LOD R5, R1, 0
 	LDI R4, 116
 	SUB R1, R4, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.63:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.64:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 1
 	LDI R4, 115
 	SUB R1, R4, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.64:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.65:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 2
 	LDI R4, 117
 	SUB R1, R4, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.65:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.66:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 3
 	LDI R4, 67
 	SUB R1, R4, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.66:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.67:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 4
 	LDI R4, 109
 	SUB R1, R4, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.67:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.68:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 5
 	LDI R4, 111
 	SUB R1, R4, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.68:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.69:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 6
 	LDI R4, 83
 	SUB R1, R4, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.69:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.70:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 7
 	LDI R6, 70
 	SUB R1, R6, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.70:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.71:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 8
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.71:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.72:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 9
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.72:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.73:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 10
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.73:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.74:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 11
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.74:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.75:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 12
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.75:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.76:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 13
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.76:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.77:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R1, 14
-	SUB R1, R10, R0
-	H LDI R15, %hi(.LBB20_78)
-	SLT ADI R15, %lo(.LBB20_78)
+	SUB R1, R11, R0
+	H LDI R15, %hi(.LBB20_79)
+	SLT ADI R15, %lo(.LBB20_79)
 	BRH NE, R15
-; %bb.77:                               ;   in Loop: Header=BB20_43 Depth=2
+; %bb.78:                               ;   in Loop: Header=BB20_44 Depth=2
 	CHAR LOD R5, R5, 15
 	LDI R6, 1
 	SLT ADD R6, R0, R1
 	SUB R5, R6, R0
-	H LDI R15, %hi(.LBB20_79)
-	SLT ADI R15, %lo(.LBB20_79)
+	H LDI R15, %hi(.LBB20_80)
+	SLT ADI R15, %lo(.LBB20_80)
 	BRH EQ, R15
-.LBB20_78:                              ;   in Loop: Header=BB20_43 Depth=2
-	SLT ADD R10, R0, R1
-.LBB20_79:                              ;   in Loop: Header=BB20_43 Depth=2
-	LDI R11, 1
-	AND R1, R11, R1
+.LBB20_79:                              ;   in Loop: Header=BB20_44 Depth=2
+	SLT ADD R11, R0, R1
+.LBB20_80:                              ;   in Loop: Header=BB20_44 Depth=2
+	LDI R13, 1
+	AND R1, R13, R1
 	SLT ADD R7, R0, R2
 	CHAR STR R2, R1, 8
 	ADI R2, 9
-	INT LOD R14, R5, -80
-	SLT ADD R10, R0, R1
-	H LDI R15, %hi(.LBB20_81)
-	SLT ADI R15, %lo(.LBB20_81)
+	INT LOD R14, R5, -88
+	SLT ADD R11, R0, R1
+	H LDI R15, %hi(.LBB20_82)
+	SLT ADI R15, %lo(.LBB20_82)
 	JMP R15
-.LBB20_80:                              ;   in Loop: Header=BB20_81 Depth=3
+.LBB20_81:                              ;   in Loop: Header=BB20_82 Depth=3
 	ADD R2, R1, R7
 	CHAR STR R7, R6, 0
 	ADI R5, 2
 	ADI R1, 1
 	LDI R4, 36
 	SUB R1, R4, R0
-	H LDI R15, %hi(.LBB20_84)
-	SLT ADI R15, %lo(.LBB20_84)
+	H LDI R15, %hi(.LBB20_85)
+	SLT ADI R15, %lo(.LBB20_85)
 	BRH EQ, R15
-.LBB20_81:                              ;   Parent Loop BB20_20 Depth=1
-                                        ;     Parent Loop BB20_43 Depth=2
+.LBB20_82:                              ;   Parent Loop BB20_21 Depth=1
+                                        ;     Parent Loop BB20_44 Depth=2
                                         ; =>    This Inner Loop Header: Depth=3
 	CHAR LOD R5, R6, 0
 	LDI R7, 8
@@ -4186,97 +4194,97 @@ fs_gpt_list:                            ; @fs_gpt_list
 	H LDI R4, 1
 	SLT ADI R4, -1
 	AND R7, R4, R7
-	SUB R7, R10, R0
-	H LDI R15, %hi(.LBB20_85)
-	SLT ADI R15, %lo(.LBB20_85)
+	SUB R7, R11, R0
+	H LDI R15, %hi(.LBB20_86)
+	SLT ADI R15, %lo(.LBB20_86)
 	BRH EQ, R15
-; %bb.82:                               ;   in Loop: Header=BB20_81 Depth=3
+; %bb.83:                               ;   in Loop: Header=BB20_82 Depth=3
 	LDI R4, 128
 	SUB R7, R4, R0
-	H LDI R15, %hi(.LBB20_80)
-	SLT ADI R15, %lo(.LBB20_80)
+	H LDI R15, %hi(.LBB20_81)
+	SLT ADI R15, %lo(.LBB20_81)
 	BRH C, R15
-; %bb.83:                               ;   in Loop: Header=BB20_81 Depth=3
+; %bb.84:                               ;   in Loop: Header=BB20_82 Depth=3
 	LDI R6, 63
-	H LDI R15, %hi(.LBB20_80)
-	SLT ADI R15, %lo(.LBB20_80)
+	H LDI R15, %hi(.LBB20_81)
+	SLT ADI R15, %lo(.LBB20_81)
 	JMP R15
-.LBB20_84:                              ;   in Loop: Header=BB20_43 Depth=2
+.LBB20_85:                              ;   in Loop: Header=BB20_44 Depth=2
 	LDI R1, 36
-.LBB20_85:                              ;   in Loop: Header=BB20_43 Depth=2
+.LBB20_86:                              ;   in Loop: Header=BB20_44 Depth=2
 	ADD R2, R1, R1
-	CHAR STR R1, R10, 0
+	CHAR STR R1, R11, 0
 	INT LOD R9, R1, 0
 	ADI R1, 1
 	INT STR R9, R1, 0
-	INT LOD R14, R7, -92
+	INT LOD R14, R7, -76
+	INT LOD R14, R2, -88
+.LBB20_87:                              ;   in Loop: Header=BB20_44 Depth=2
 	INT LOD R14, R4, -68
-	INT LOD R14, R2, -80
-.LBB20_86:                              ;   in Loop: Header=BB20_43 Depth=2
-	INT LOD R14, R5, -84
-	ADI R5, 1
+	ADI R4, 1
 	ADI R3, 1
-	INT LOD R14, R1, -56
+	INT LOD R14, R1, -60
 	SUB R3, R1, R0
-	H LDI R15, %hi(.LBB20_19)
-	SLT ADI R15, %lo(.LBB20_19)
+	H LDI R15, %hi(.LBB20_20)
+	SLT ADI R15, %lo(.LBB20_20)
 	BRH NC, R15
-; %bb.87:                               ;   in Loop: Header=BB20_43 Depth=2
-	INT LOD R14, R1, -48
-	ADD R2, R1, R2
+; %bb.88:                               ;   in Loop: Header=BB20_44 Depth=2
 	INT LOD R14, R1, -52
-	SUB R5, R1, R0
-	H LDI R15, %hi(.LBB20_43)
-	SLT ADI R15, %lo(.LBB20_43)
+	ADD R2, R1, R2
+	INT LOD R14, R1, -56
+	SUB R4, R1, R0
+	H LDI R15, %hi(.LBB20_44)
+	SLT ADI R15, %lo(.LBB20_44)
 	BRH C, R15
-	H LDI R15, %hi(.LBB20_19)
-	SLT ADI R15, %lo(.LBB20_19)
+	H LDI R15, %hi(.LBB20_20)
+	SLT ADI R15, %lo(.LBB20_20)
 	JMP R15
-.LBB20_88:
+.LBB20_89:
 	LDI R1, 0
 	H LDI R1, 0
 	SLT ADI R1, -1
-	INT STR R14, R1, -76
-.LBB20_89:
+	INT STR R14, R1, -84
+.LBB20_90:
 	LDI R1, 8
-	INT LOD R14, R2, -36
+	INT LOD R14, R2, -40
 	LSH R2, R1, R1
-	INT LOD R14, R2, -32
+	INT LOD R14, R2, -36
 	NOR R1, R2, R1
 	LDI R2, 16
-	INT LOD R14, R3, -28
+	INT LOD R14, R3, -32
 	LSH R3, R2, R2
 	NOR R1, R1, R1
 	NOR R1, R2, R1
 	NOR R1, R1, R1
 	LDI R2, 24
-	INT LOD R14, R3, -24
+	INT LOD R14, R3, -28
 	LSH R3, R2, R2
 	NOR R1, R2, R1
 	NOR R1, R1, R1
-	INT LOD R14, R2, -76
+	INT LOD R14, R2, -84
 	XOR R2, R1, R1
-	LDI R11, 0
+	LDI R13, 0
 	LDI R2, 0
 	H LDI R2, 0
 	SLT ADI R2, -1
 	SUB R1, R2, R0
-	H LDI R15, %hi(.LBB20_92)
-	SLT ADI R15, %lo(.LBB20_92)
+	H LDI R15, %hi(.LBB20_93)
+	SLT ADI R15, %lo(.LBB20_93)
 	BRH EQ, R15
-; %bb.90:
-	INT STR R9, R11, 0
-.LBB20_91:
-	LDI R11, 0
-	H LDI R11, 0
-	SLT ADI R11, -3
+; %bb.91:
+	INT STR R9, R13, 0
 .LBB20_92:
-	SLT ADD R8, R0, R1
-	H LDI R15, %hi(freePool)
-	SLT ADI R15, %lo(freePool)
-	CAL R15
+	LDI R13, 0
+	H LDI R13, 0
+	SLT ADI R13, -3
 .LBB20_93:
-	SLT ADD R11, R0, R1
+	LDI R1, 1
+	SLT ADD R8, R0, R2
+	H LDI R15, %hi(freePages)
+	SLT ADI R15, %lo(freePages)
+	CAL R15
+.LBB20_94:
+	SLT ADD R13, R0, R1
 	INT LOD R14, R13, -120
 	INT LOD R14, R12, -116
 	INT LOD R14, R11, -112
@@ -13426,15 +13434,15 @@ help:                                   ; @help
 	INT STR R14, R8, -12
 	LDI R8, 0
 	LDI R1, 0
-	H LDI R1, .L.str.81
-	SLT ADI R1, .L.str.81
+	H LDI R1, .L.str.79
+	SLT ADI R1, .L.str.79
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.1.82
-	SLT ADI R1, .L.str.1.82
+	H LDI R1, .L.str.1.80
+	SLT ADI R1, .L.str.1.80
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -13447,15 +13455,15 @@ help:                                   ; @help
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.1.82
-	SLT ADI R1, .L.str.1.82
+	H LDI R1, .L.str.1.80
+	SLT ADI R1, .L.str.1.80
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -13468,15 +13476,15 @@ help:                                   ; @help
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.1.82
-	SLT ADI R1, .L.str.1.82
+	H LDI R1, .L.str.1.80
+	SLT ADI R1, .L.str.1.80
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -13489,15 +13497,15 @@ help:                                   ; @help
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.1.82
-	SLT ADI R1, .L.str.1.82
+	H LDI R1, .L.str.1.80
+	SLT ADI R1, .L.str.1.80
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -13510,15 +13518,15 @@ help:                                   ; @help
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.1.82
-	SLT ADI R1, .L.str.1.82
+	H LDI R1, .L.str.1.80
+	SLT ADI R1, .L.str.1.80
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -13531,8 +13539,8 @@ help:                                   ; @help
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -13565,15 +13573,15 @@ help:                                   ; @help
 	CAL R15
 	LDI R8, 0
 	LDI R1, 0
-	H LDI R1, .L.str.81
-	SLT ADI R1, .L.str.81
+	H LDI R1, .L.str.79
+	SLT ADI R1, .L.str.79
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.1.82
-	SLT ADI R1, .L.str.1.82
+	H LDI R1, .L.str.1.80
+	SLT ADI R1, .L.str.1.80
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -13586,15 +13594,15 @@ help:                                   ; @help
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.1.82
-	SLT ADI R1, .L.str.1.82
+	H LDI R1, .L.str.1.80
+	SLT ADI R1, .L.str.1.80
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -13607,15 +13615,15 @@ help:                                   ; @help
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.1.82
-	SLT ADI R1, .L.str.1.82
+	H LDI R1, .L.str.1.80
+	SLT ADI R1, .L.str.1.80
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -13628,8 +13636,8 @@ help:                                   ; @help
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -13648,8 +13656,8 @@ sysOff:                                 ; @sysOff
 	SLT ADI R14, 4
 	LDI R2, 0
 	LDI R1, 0
-	H LDI R1, .L.str.3.84
-	SLT ADI R1, .L.str.3.84
+	H LDI R1, .L.str.3.82
+	SLT ADI R1, .L.str.3.82
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
@@ -13759,15 +13767,15 @@ initSO:                                 ; @initSO
 	JMP R15
 .LBB64_1:
 	LDI R1, 0
-	H LDI R1, .L.str.4.85
-	SLT ADI R1, .L.str.4.85
+	H LDI R1, .L.str.4.83
+	SLT ADI R1, .L.str.4.83
 	H LDI R15, %hi(.LBB64_5)
 	SLT ADI R15, %lo(.LBB64_5)
 	JMP R15
 .LBB64_3:
 	LDI R1, 0
-	H LDI R1, .L.str.12.86
-	SLT ADI R1, .L.str.12.86
+	H LDI R1, .L.str.12.84
+	SLT ADI R1, .L.str.12.84
 .LBB64_5:
 	LDI R2, 0
 	H LDI R15, %hi(biosWrite)
@@ -13950,8 +13958,8 @@ enumdisp:                               ; @enumdisp
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -14235,8 +14243,8 @@ lsboot:                                 ; @lsboot
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	SLT ADD R8, R0, R2
 	H LDI R15, %hi(biosWrite)
 	SLT ADI R15, %lo(biosWrite)
@@ -14457,8 +14465,8 @@ setboot:                                ; @setboot
 	SLT ADI R15, %lo(biosWrite)
 	CAL R15
 	LDI R1, 0
-	H LDI R1, .L.str.2.83
-	SLT ADI R1, .L.str.2.83
+	H LDI R1, .L.str.2.81
+	SLT ADI R1, .L.str.2.81
 	H LDI R15, %hi(.LBB67_13)
 	SLT ADI R15, %lo(.LBB67_13)
 	JMP R15
@@ -14911,15 +14919,15 @@ Registros:
 	.type	mapEntries,@object              ; @mapEntries
 	.local	mapEntries
 	.comm	mapEntries,4,4
-	.type	.L.str.81,@object               ; @.str.81
-.L.str.81:
+	.type	.L.str.79,@object               ; @.str.79
+.L.str.79:
 	.asciz	"El sistema permite estos comandos: \n"
-	.size	.L.str.81, 37
+	.size	.L.str.79, 37
 
-	.type	.L.str.1.82,@object             ; @.str.1.82
-.L.str.1.82:
+	.type	.L.str.1.80,@object             ; @.str.1.80
+.L.str.1.80:
 	.asciz	"- "
-	.size	.L.str.1.82, 3
+	.size	.L.str.1.80, 3
 
 	.type	tabla_comandos,@object          ; @tabla_comandos
 	.section	.rodata,"a",@progbits
@@ -14943,16 +14951,16 @@ tabla_comandos:
 	.long	cls
 	.size	tabla_comandos, 64
 
-	.type	.L.str.2.83,@object             ; @.str.2.83
+	.type	.L.str.2.81,@object             ; @.str.2.81
 	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.2.83:
+.L.str.2.81:
 	.asciz	"\n"
-	.size	.L.str.2.83, 2
+	.size	.L.str.2.81, 2
 
-	.type	.L.str.3.84,@object             ; @.str.3.84
-.L.str.3.84:
+	.type	.L.str.3.82,@object             ; @.str.3.82
+.L.str.3.82:
 	.asciz	"Apagando sistema..."
-	.size	.L.str.3.84, 20
+	.size	.L.str.3.82, 20
 
 	.type	bootSelected,@object            ; @bootSelected
 	.section	.bss,"aw",@nobits
@@ -14962,11 +14970,11 @@ bootSelected:
 	.long	0                               ; 0x0
 	.size	bootSelected, 4
 
-	.type	.L.str.4.85,@object             ; @.str.4.85
+	.type	.L.str.4.83,@object             ; @.str.4.83
 	.section	.rodata.str1.1,"aMS",@progbits,1
-.L.str.4.85:
+.L.str.4.83:
 	.asciz	"Primero seleccione un bootloader con 'setboot'\n"
-	.size	.L.str.4.85, 48
+	.size	.L.str.4.83, 48
 
 	.type	bootEntries,@object             ; @bootEntries
 	.section	.bss,"aw",@nobits
@@ -14997,10 +15005,10 @@ bootEntries:
 	.asciz	"El bootloader devolvio el control a la BIOS\n"
 	.size	.L.str.8, 45
 
-	.type	.L.str.9.87,@object             ; @.str.9.87
-.L.str.9.87:
+	.type	.L.str.9.85,@object             ; @.str.9.85
+.L.str.9.85:
 	.asciz	"Error: no se pudo montar la particion EFI\n"
-	.size	.L.str.9.87, 43
+	.size	.L.str.9.85, 43
 
 	.type	.L.str.10,@object               ; @.str.10
 .L.str.10:
@@ -15012,10 +15020,10 @@ bootEntries:
 	.asciz	"Error: no hay memoria para cargar el bootloader\n"
 	.size	.L.str.11, 49
 
-	.type	.L.str.12.86,@object            ; @.str.12.86
-.L.str.12.86:
+	.type	.L.str.12.84,@object            ; @.str.12.84
+.L.str.12.84:
 	.asciz	"Error: bootloader inexistente\n"
-	.size	.L.str.12.86, 31
+	.size	.L.str.12.84, 31
 
 	.type	.L.str.13,@object               ; @.str.13
 .L.str.13:
@@ -15168,16 +15176,16 @@ bootCount:
 .Lswitch.table.initSO:
 	.long	.L.str.11
 	.long	.L.str.10
-	.long	.L.str.9.87
-	.long	.L.str.12.86
+	.long	.L.str.9.85
+	.long	.L.str.12.84
 	.long	.L.str.8
 	.size	.Lswitch.table.initSO, 20
 
-	.ident	"clang version 24.0.0git (https://github.com/Licha-M/llvm-project-ISA32-LM.git 2be4a0c0192624151272935c0f47976a434289a2)"
+	.ident	"clang version 24.0.0git (https://github.com/Licha-M/llvm-project-ISA32-LM.git 8c7246a997835049380b960854635793c4766802)"
 	.section	".note.GNU-stack","",@progbits
 
 ; ════════════════════ .start auto-generado ════════════════════
-; Inicio en palabra ROM 13023 (byte 0x00CB7C)
+; Inicio en palabra ROM 13030 (byte 0x00CB98)
 ; .start:
 ;	H LDI R14, 0		; SP = 0x00001000
 ;	SLT ADI R14, 4096

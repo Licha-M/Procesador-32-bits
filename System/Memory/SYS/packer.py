@@ -71,11 +71,11 @@ def log(msg, tag=""):
 # ============================================================================
 # Constantes globales (modificables)
 # ============================================================================
-SECTOR_SIZE = 512
-ALIGN_SECTORS = 2048                 # 1 MB
-PAGE_SECTORS = 8                     # 8 x 512 B = 4 KB (alineación de página SSD)
-RESERVED_SECTORS = 8                 # 8 x 512 B = 4 KB (una página de SSD)
-DEFAULT_CLUSTER_BYTES = 512
+SECTOR_SIZE = 4096
+ALIGN_SECTORS = 256                 # 1 MB
+PAGE_SECTORS = 1                     # 8 x 512 B = 4 KB (alineación de página SSD)
+RESERVED_SECTORS = 1                 # 8 x 512 B = 4 KB (una página de SSD)
+DEFAULT_CLUSTER_BYTES = 4096
 DEFAULT_NUM_FATS = 1
 
 CUSTOM_DIR_SRC = r"D:/Yo/Escritorio/Procesador-32-bits/System/Memory/NVM"

@@ -7,7 +7,6 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-
 #define NVM_CLASS_CODE 0x00010802
 #define NVM_MAX_DEVS 32
 #define NVM_ID_MASK 0x00FFFFFF

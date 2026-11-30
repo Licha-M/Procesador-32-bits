@@ -45,6 +45,7 @@
     python assembler.py                              → GUI
     python assembler.py [--data-mode=rom|ram] programa.s [ROM] → ensambla .s/.asm/.txt
     python assembler.py [--data-mode=rom|ram] [--no-list] f1.c f2.c [ROM] → compila+ensambla .c
+    python assembler.py [--data-mode=rom|ram] [--no-list] [--ll] [--pie] f1.c f2.c [ROM] → compila+ensambla .c
 =============================================================================
 """
 
@@ -1531,15 +1532,19 @@ def write_annotated_hex(instructions: list[tuple[int,int,int]],
 #  [NUEVO] PIPELINE MULTI-ARCHIVO: .c → .s → ROM
 # =============================================================================
 
-def compile_c_to_ll(c_path: str, ll_path: str, opt_level: str = "-O0", log_fn=None) -> list[str]:
+def compile_c_to_ll(c_path: str, ll_path: str, opt_level: str = "-O0", pie: bool = False, log_fn=None) -> list[str]:
     """
     Compila un archivo .c/.C a .ll usando clang:
       clang <opt_level> -fno-ms-volatile -target arm-none-eabi -S -emit-llvm archivo1.c -o archivo1.ll
+      clang <opt_level> -fno-ms-volatile [-fPIE] -target arm-none-eabi -S -emit-llvm archivo1.c -o archivo1.ll
     """
     opt = opt_level.upper() if opt_level.startswith('-') else f"-{opt_level.upper()}"
     cmd = f'clang {opt} -fno-ms-volatile -target arm-none-eabi -S -emit-llvm "{c_path}" -o "{ll_path}"'
+    pie_flag = "-fPIE " if pie else ""
+    cmd = f'clang {opt} -fno-ms-volatile {pie_flag}-target arm-none-eabi -S -emit-llvm "{c_path}" -o "{ll_path}"'
     if log_fn:
         log_fn(f"  Generando .ll: {os.path.basename(c_path)} ({opt})", 'info')
+        log_fn(f"  Generando .ll: {os.path.basename(c_path)} ({opt}{', PIE' if pie else ''})", 'info')
         log_fn(f"  $ {cmd}", 'info')
 
     try:
@@ -1589,15 +1594,18 @@ def link_ll_files(ll_paths: list[str], output_ll_path: str, log_fn=None) -> list
             errors.append(f"  {line}")
     return errors
 
-
-def compile_ll_to_s(ll_path: str, s_path: str, log_fn=None) -> list[str]:
+def compile_ll_to_s(ll_path: str, s_path: str, pie: bool = False, log_fn=None) -> list[str]:
     """
     Convierte el archivo .ll a ensamblador .s usando llc:
       llc -march=isa32_lm unido.ll -o final.s
+      llc -march=isa32_lm [--relocation-model=pic] unido.ll -o final.s
     """
     cmd = f'llc -march=isa32_lm "{ll_path}" -o "{s_path}"'
+    pie_flag = " --relocation-model=pic" if pie else ""
+    cmd = f'llc -march=isa32_lm{pie_flag} "{ll_path}" -o "{s_path}"'
     if log_fn:
         log_fn(f"  Generando .s con llc...", 'info')
+        log_fn(f"  Generando .s con llc{' (PIE)' if pie else ''}...", 'info')
         log_fn(f"  $ {cmd}", 'info')
 
     try:
@@ -1615,7 +1623,8 @@ def compile_ll_to_s(ll_path: str, s_path: str, log_fn=None) -> list[str]:
     return errors
 
 
-def compile_c_to_s(c_path: str, s_path: str, opt_level: str = "-O0", log_fn=None) -> list[str]:
+
+def compile_c_to_s(c_path: str, s_path: str, opt_level: str = "-O0", pie: bool = False, log_fn=None) -> list[str]:
     """
     Compila un único archivo .c/.C a .s usando clang y llc.
     """
@@ -1624,9 +1633,10 @@ def compile_c_to_s(c_path: str, s_path: str, opt_level: str = "-O0", log_fn=None
         base = os.path.splitext(os.path.basename(c_path))[0]
         ll_path = os.path.join(tmp_dir, base + ".ll")
         errs = compile_c_to_ll(c_path, ll_path, opt_level=opt_level, log_fn=log_fn)
+        errs = compile_c_to_ll(c_path, ll_path, opt_level=opt_level, pie=pie, log_fn=log_fn)
         if errs:
             return errs
-        return compile_ll_to_s(ll_path, s_path, log_fn=log_fn)
+        return compile_ll_to_s(ll_path, s_path, pie=pie, log_fn=log_fn)
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
@@ -1767,14 +1777,17 @@ def compile_and_assemble(c_paths: list[str],
                           generate_listing: bool = True,
                           generate_ll: bool = False,
                           log_fn=None,
-                          data_mode: str = 'rom'
+                          data_mode: str = 'rom',
+                          pie: bool = False
                           ) -> tuple[list[tuple[int,int,int]], list[str], dict[str,int], int | None]:
     """
     [NUEVO] Pipeline completo: .c → .ll → (llvm-link) → .s → ROM.
 
     1. Compila cada .c a .ll con clang <opt_level> -fno-ms-volatile -S -emit-llvm <archivo.c> -o <archivo.ll>.
+    1. Compila cada .c a .ll con clang <opt_level> -fno-ms-volatile [-fPIE] -S -emit-llvm <archivo.c> -o <archivo.ll>.
     2. Si son más de uno, une los .ll con llvm-link <ll1> <ll2> -S -o unido.ll.
     3. Convierte el .ll unido a .s con llc -march=isa32_lm unido.ll -o final.s.
+    3. Convierte el .ll unido a .s con llc -march=isa32_lm [--relocation-model=pic] unido.ll -o final.s.
     4. Ensambla el .s final.
 
     Devuelve: (instructions, errors, label_map, text_start_word)
@@ -1789,6 +1802,7 @@ def compile_and_assemble(c_paths: list[str],
             base = os.path.splitext(os.path.basename(c_path))[0]
             ll_path = os.path.join(tmp_dir, base + ".ll")
             errs = compile_c_to_ll(c_path, ll_path, opt_level=opt_level, log_fn=log_fn)
+            errs = compile_c_to_ll(c_path, ll_path, opt_level=opt_level, pie=pie, log_fn=log_fn)
             if errs:
                 errors.extend(errs)
             else:
@@ -1815,6 +1829,7 @@ def compile_and_assemble(c_paths: list[str],
                 log_fn(f"  Archivo .ll generado: {final_ll}", 'ok')
 
         errs = compile_ll_to_s(unido_ll, final_s, log_fn=log_fn)
+        errs = compile_ll_to_s(unido_ll, final_s, pie=pie, log_fn=log_fn)
         if errs:
             return [], errs, {}, None
 
@@ -1874,6 +1889,10 @@ class AssemblerGUI:
         self.ll_var = tk.BooleanVar(value=False)
         tk.Checkbutton(opt_frame, text="Generar IR de LLVM (.ll)",
                        variable=self.ll_var).pack(side='left')
+
+        self.pie_var = tk.BooleanVar(value=False)
+        tk.Checkbutton(opt_frame, text="PIE",
+                       variable=self.pie_var).pack(side='left', padx=(5, 0))
 
         tk.Label(opt_frame, text="   Optimización:").pack(side='left', padx=(15, 2))
         self.opt_var = tk.StringVar(value="-O0")
@@ -1951,6 +1970,7 @@ class AssemblerGUI:
         rom_path = self.rom_var.get().strip()
         generate_listing = self.listing_var.get()
         generate_ll = self.ll_var.get()
+        pie = self.pie_var.get()
         opt_level = self.opt_var.get()
         data_mode = self.data_mode_var.get().lower()
 
@@ -1995,6 +2015,8 @@ class AssemblerGUI:
         if c_files and len(c_files) == len(files):
             # Modo compilación C
             self._log(f"  Compilando {len(c_files)} archivo(s) C → ROM ({opt_level}, Modo datos: {data_mode.upper()})", 'head')
+            pie_str = ", PIE" if pie else ""
+            self._log(f"  Compilando {len(c_files)} archivo(s) C → ROM ({opt_level}{pie_str}, Modo datos: {data_mode.upper()})", 'head')
             self._log("══════════════════════════════════════════", 'head')
             instructions, errors, label_map, text_start_word = compile_and_assemble(
                 c_files, rom_path,
@@ -2002,7 +2024,8 @@ class AssemblerGUI:
                 generate_listing=generate_listing,
                 generate_ll=generate_ll,
                 log_fn=self._log,
-                data_mode=data_mode
+                data_mode=data_mode,
+                pie=pie
             )
         elif len(files) == 1 and not c_files:
             # Modo ensamblado directo
@@ -2096,6 +2119,11 @@ def main():
             generate_ll = True
             args = [a for a in args if a != '--ll']
 
+        pie = False
+        if '--pie' in args:
+            pie = True
+            args = [a for a in args if a != '--pie']
+
         opt_level = "-O0"
         for a in list(args):
             if a.lower() in ('-o0', '-o1', '-o2', '-o3'):
@@ -2108,6 +2136,8 @@ def main():
 
         print("=" * 62)
         print(f"  Ensamblador — Procesador 32 bits (LLVM) [Modo datos: {data_mode.upper()}]")
+        pie_str = " | PIE" if pie else ""
+        print(f"  Ensamblador — Procesador 32 bits (LLVM) [Modo datos: {data_mode.upper()}{pie_str}]")
         print("=" * 62)
 
         # Detectar ruta de ROM de salida (último argumento si no es fuente ni directorio existente)
@@ -2160,7 +2190,8 @@ def main():
                 generate_listing=generate_listing,
                 generate_ll=generate_ll,
                 log_fn=cli_log,
-                data_mode=data_mode
+                data_mode=data_mode,
+                pie=pie
             )
 
         elif len(asm_files) == 1 and not c_files:
@@ -2175,6 +2206,8 @@ def main():
             print("  Uso:")
             print("    python assembler.py [--data-mode=rom|ram] [--no-list] [--ll] archivo.s [ROM]")
             print("    python assembler.py [--data-mode=rom|ram] [--no-list] [--ll] f1.c f2.c [ROM]")
+            print("    python assembler.py [--data-mode=rom|ram] [--no-list] [--ll] [--pie] archivo.s [ROM]")
+            print("    python assembler.py [--data-mode=rom|ram] [--no-list] [--ll] [--pie] f1.c f2.c [ROM]")
             sys.exit(1)
 
         if errors:
